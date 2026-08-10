@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador FORMATO ICI</title>
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', path='/css/style.css') }}"
+  >
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="badge">HOLA, LIZ CAROL</div>
+
+      <h1>Convierte tus archivos SISMED</h1>
+
+      <p class="subtitle">
+        Selecciona uno o varios archivos <strong>.xlsx o .xls</strong> descargados
+        del SISMED. La aplicación generará automáticamente un FORMATO ICI 
+        con la plantilla para cada establecimiento.
+      </p>
+
+      <form
+        id="upload-form"
+        class="converter-card"
+        action="/procesar"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <label class="drop-zone" id="drop-zone" for="archivos">
+          <div class="file-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 16V4m0 0-4 4m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+              />
+            </svg>
+          </div>
+
+          <span class="drop-title">
+            Seleccionar los Formatos ICI en bruto.
+          </span>
+
+          <span class="drop-help">
+            Puedes elegir uno o varios archivos .xlsx o .xls
+          </span>
+
+          <input
+            id="archivos"
+            name="archivos"
+            type="file"
+            accept=".xlsx,.xls"
+            multiple
+            required
+          >
+        </label>
+
+        <section
+          id="selection-panel"
+          class="selection-panel"
+          hidden
+          aria-live="polite"
+        >
+          <div class="selection-header">
+            <div>
+              <p class="selection-eyebrow">Archivos seleccionados</p>
+              <p id="selection-count" class="selection-count">
+                0 archivos
+              </p>
+            </div>
+
+            <button
+              id="clear-button"
+              class="clear-button"
+              type="button"
+            >
+              Limpiar
+            </button>
+          </div>
+
+          <div id="file-list" class="file-list"></div>
+        </section>
+
+        {% if error %}
+          <div class="error" role="alert">
+            {{ error }}
+          </div>
+        {% endif %}
+
+        <button
+          id="submit-button"
+          class="submit-button"
+          type="submit"
+          disabled
+        >
+          <span class="button-text">
+            Selecciona archivos para continuar
+          </span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+
+        <p class="privacy-note">
+          La plantilla se aplica automáticamente. No necesitas subirla.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', path='/js/app.js') }}"></script>
+</body>
+</html>

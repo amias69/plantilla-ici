@@ -1,0 +1,7 @@
+services:
+  sismed-ici:
+    build: .
+    container_name: sismed-ici
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
